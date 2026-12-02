@@ -144,7 +144,7 @@ class PluginBraintree extends GatewayPlugin
                             $result = Braintree_Transaction::refund($params['invoiceRefundTransactionId']);
                         }
                         if ($result->success) {
-                            $cPlugin->PaymentAccepted($params["invoiceTotal"], "Braintree refund of {$params["invoiceTotal"]} was successfully processed.", $result->transaction->id);
+                            $cPlugin->PaymentAccepted($params["invoiceTotal"], "Braintree refund of {$params['invoiceTotal']} was successfully processed.", $result->transaction->id);
                             return array('AMOUNT' => $params["invoiceTotal"]);
                         } else {
                             $cPlugin->PaymentRejected($this->user->lang("There was an error performing this operation.").' '.@$result->message.' '.@$result->errors);
@@ -163,7 +163,7 @@ class PluginBraintree extends GatewayPlugin
 
                         if ($result->success) {
                             $cPlugin->m_TransactionID = $result->transaction->id;
-                            $transaction = "Braintree Payment of {$params["invoiceTotal"]} was accepted";
+                            $transaction = "Braintree Payment of {$params['invoiceTotal']} was accepted";
                             $cPlugin->PaymentAccepted($params["invoiceTotal"], $transaction);
                             return '';
                         } else {
